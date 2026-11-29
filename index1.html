@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kalory – Kalorien per Foto</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f5f1;--surf:#fff;--ink:#14302a;--mute:#5d726b;--line:#d9e2dc;--ring:#1f6f5c;--p:#b4325f;--c:#b97c06;--f:#2f6fb5;--bad:#a3261f;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1d1a;--surf:#172a26;--ink:#e6f0ec;--mute:#93aaa2;--line:#27403a;--ring:#4fc4a3;--p:#ef7aa0;--c:#e8b44a;--f:#7db4ee;--bad:#ff8d85;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1d1a;--surf:#172a26;--ink:#e6f0ec;--mute:#93aaa2;--line:#27403a;--ring:#4fc4a3;--p:#ef7aa0;--c:#e8b44a;--f:#7db4ee;--bad:#ff8d85;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:480px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:34px;font-weight:800;letter-spacing:-.02em;margin:0}
+h2{font-size:18px;font-weight:600;margin:28px 0 10px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.lab{color:var(--mute);font-size:14px}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+.chip{border:1px solid var(--line);background:var(--surf);border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:20px;padding:18px;margin-top:16px}
+.ringwrap{position:relative;width:220px;height:220px;margin:4px auto 0}
+.ringwrap svg{display:block}
+.mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.big{font-size:54px;font-weight:800;line-height:1;letter-spacing:-.03em}
+.m{margin-top:14px}
+.m .row{display:flex;justify-content:space-between;font-size:14px}
+.bar{height:8px;background:var(--line);border-radius:4px;margin-top:5px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:4px;transition:width .4s}
+.btns{display:grid;gap:10px;margin-top:16px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:16px;border:0;background:var(--ring);color:var(--bg);font-weight:600;font-size:17px;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.pic{width:100%;max-height:220px;object-fit:cover;border-radius:14px;margin-bottom:12px}
+.status{margin:0 0 12px;font-size:14px;color:var(--mute)}
+label.f{display:block;font-size:13px;color:var(--mute);margin-top:10px}
+input[type=text],input[type=number]{width:100%;min-height:46px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);padding:8px 12px;font-size:16px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+ul{list-style:none;margin:0;padding:0}
+.meal{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.meal:last-child{border-bottom:0}
+.meal .k{font-weight:800;font-size:18px;text-align:right}
+.meal button{grid-column:2;justify-self:end;background:none;border:0;color:var(--mute);font-size:13px;text-decoration:underline;cursor:pointer;padding:2px 0}
+.empty{color:var(--mute);padding:6px 0}
+.week{display:flex;gap:8px;height:120px}
+.day{flex:1;display:flex;flex-direction:column;gap:4px;align-items:center;font-size:12px;color:var(--mute)}
+.col{flex:1;width:100%;display:flex;align-items:flex-end}
+.col i{display:block;width:100%;background:var(--ring);border-radius:6px 6px 2px 2px;min-height:2px;opacity:.85}
+.col i.today{opacity:1}
+.fine{color:var(--mute);font-size:12px;margin-top:24px;text-align:center}
+select{width:100%;min-height:46px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);padding:8px 12px;font-size:16px}
+.ob{position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.obi{max-width:480px;margin:0 auto;padding:28px 16px 40px}
+.obi .btn{width:100%;margin-top:16px}
+.obi p.lab{margin:6px 0 8px}
+.link{display:block;margin:10px auto 0;background:none;border:0;color:var(--mute);text-decoration:underline;font-size:14px;cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <div><h1>Heute</h1><div class="lab" id="date"></div></div>
+    <button class="chip" id="goalBtn" type="button"></button>
+  </div>
+  <div id="goalBox" class="card" hidden>
+    <label class="f" for="goalIn" style="margin-top:0">Tagesziel in kcal</label>
+    <input id="goalIn" type="number" inputmode="numeric" min="800" max="6000" step="50">
+    <button class="link" id="reOb" type="button">Aus Körperdaten neu berechnen</button>
+  </div>
+
+  <div class="card">
+    <div class="ringwrap">
+      <svg width="220" height="220" viewBox="0 0 220 220" aria-hidden="true">
+        <circle cx="110" cy="110" r="96" fill="none" stroke="var(--line)" stroke-width="16"/>
+        <circle id="prog" cx="110" cy="110" r="96" fill="none" stroke="var(--ring)" stroke-width="16" stroke-linecap="round" transform="rotate(-90 110 110)" stroke-dasharray="0 603.19" style="transition:stroke-dasharray .5s"/>
+      </svg>
+      <div class="mid" role="img" aria-live="polite"><span class="big" id="left">0</span><span class="lab" id="leftLab">kcal übrig</span></div>
+    </div>
+    <div class="m"><div class="row"><span>Eiweiß</span><span id="vp"></span></div><div class="bar"><i id="bp" style="background:var(--p)"></i></div></div>
+    <div class="m"><div class="row"><span>Kohlenhydrate</span><span id="vc"></span></div><div class="bar"><i id="bc" style="background:var(--c)"></i></div></div>
+    <div class="m"><div class="row"><span>Fett</span><span id="vf"></span></div><div class="bar"><i id="bf" style="background:var(--f)"></i></div></div>
+  </div>
+
+  <div class="btns">
+    <label class="btn" for="pic" id="picBtn" tabindex="0">Mahlzeit fotografieren</label>
+    <input id="pic" type="file" accept="image/*" capture="environment" hidden>
+    <label class="btn alt" for="pack" id="packBtn" tabindex="0">Packung scannen</label>
+    <input id="pack" type="file" accept="image/*" capture="environment" hidden>
+    <button class="btn alt" id="manual" type="button">Manuell eintragen</button>
+  </div>
+
+  <section id="add" class="card" hidden aria-label="Mahlzeit eintragen">
+    <img id="preview" class="pic" alt="Foto der Mahlzeit" hidden>
+    <p class="status" id="status" role="status"></p>
+    <label class="f" for="n" style="margin-top:0">Name</label>
+    <input id="n" type="text" placeholder="z. B. Linsen-Bowl">
+    <div id="portion" hidden><label class="f" for="g">Menge (g)</label><input id="g" type="number" inputmode="decimal" min="1" placeholder="100"></div>
+    <label class="f" for="k">Kalorien (kcal)</label>
+    <input id="k" type="number" inputmode="decimal" min="0">
+    <div class="g3">
+      <div><label class="f" for="p">Eiweiß (g)</label><input id="p" type="number" inputmode="decimal" min="0"></div>
+      <div><label class="f" for="c">Kohlenh. (g)</label><input id="c" type="number" inputmode="decimal" min="0"></div>
+      <div><label class="f" for="f">Fett (g)</label><input id="f" type="number" inputmode="decimal" min="0"></div>
+    </div>
+    <div class="two"><button class="btn alt" id="cancel" type="button">Abbrechen</button><button class="btn" id="saveBtn" type="button">Speichern</button></div>
+  </section>
+
+  <h2>Heute gegessen</h2>
+  <div class="card" style="margin-top:0"><ul id="meals"></ul></div>
+
+  <h2>Letzte 7 Tage</h2>
+  <div class="card" style="margin-top:0"><div class="week" id="week"></div></div>
+
+  <section id="ob" class="ob" hidden aria-label="Einrichtung"><div class="obi">
+  <h1>Willkommen bei Kalory</h1>
+  <p class="lab">Ein paar Angaben, dann berechnen wir dein Tagesziel. Das ist ein Richtwert, keine Beratung.</p>
+  <div id="obForm">
+    <label class="f" for="oSex">Geschlecht (für die Formel)</label>
+    <select id="oSex"><option value="f">Weiblich</option><option value="m">Männlich</option><option value="o">Andere (Mittelwert)</option></select>
+    <div class="g3">
+      <div><label class="f" for="oAge">Alter</label><input id="oAge" type="number" inputmode="numeric" placeholder="30"></div>
+      <div><label class="f" for="oH">Größe (cm)</label><input id="oH" type="number" inputmode="numeric" placeholder="175"></div>
+      <div><label class="f" for="oW">Gewicht (kg)</label><input id="oW" type="number" inputmode="decimal" placeholder="70"></div>
+    </div>
+    <label class="f" for="oAct">Aktivität</label>
+    <select id="oAct"><option value="1.2">Überwiegend sitzend</option><option value="1.375" selected>Leicht aktiv (1–3 Trainings pro Woche)</option><option value="1.55">Aktiv (3–5 Trainings pro Woche)</option><option value="1.725">Sehr aktiv (6–7 Trainings pro Woche)</option></select>
+    <label class="f" for="oGoal">Ziel</label>
+    <select id="oGoal"><option value="lose">Abnehmen (moderat)</option><option value="keep" selected>Gewicht halten</option><option value="gain">Zunehmen (moderat)</option></select>
+    <p class="status" id="obErr" role="alert" style="margin-top:12px"></p>
+    <button class="btn" id="obCalc" type="button">Tagesziel berechnen</button>
+    <button class="link" id="obSkip" type="button">Überspringen (2200 kcal)</button>
+  </div>
+  <div id="obRes" hidden>
+    <div class="card" style="text-align:center"><div class="big" id="obKcal"></div><div class="lab">kcal pro Tag</div></div>
+    <p class="status" id="obNote" style="margin-top:12px"></p>
+    <label class="f" for="oAdj">Wert anpassen (kcal)</label>
+    <input id="oAdj" type="number" inputmode="numeric" step="50">
+    <button class="btn" id="obGo" type="button">Los geht’s</button>
+    <button class="link" id="obBack" type="button">Angaben ändern</button>
+  </div>
+</div></section>
+  <p class="fine">Alle Werte sind Schätzungen und ersetzen keine Ernährungsberatung. Deine Einträge bleiben in diesem Browser gespeichert.</p>
+</main>
+
+<script>
+const $=s=>document.querySelector(s);
+const KEY='teller.v1';
+let S={goal:2200,days:{}};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const dk=d=>{d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const dayList=d=>S.days[dk(d)]||[];
+const sum=L=>L.reduce((a,m)=>({kcal:a.kcal+m.kcal,p:a.p+m.p,c:a.c+m.c,f:a.f+m.f}),{kcal:0,p:0,c:0,f:0});
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+
+function render(){
+  const L=dayList(),t=sum(L),g=S.goal,left=g-t.kcal;
+  $('#date').textContent=new Date().toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'});
+  $('#goalBtn').textContent='Ziel '+g+' kcal';
+  $('#left').textContent=Math.abs(Math.round(left));
+  $('#leftLab').textContent=left>=0?'kcal übrig':'kcal drüber';
+  const pr=$('#prog');
+  pr.setAttribute('stroke-dasharray',(603.19*Math.min(1,t.kcal/g))+' 603.19');
+  pr.style.stroke=left>=0?'var(--ring)':'var(--bad)';
+  [['p',g*.3/4],['c',g*.4/4],['f',g*.3/9]].forEach(([k,goal])=>{
+    $('#v'+k).textContent=Math.round(t[k])+' / '+Math.round(goal)+' g';
+    $('#b'+k).style.width=Math.min(100,t[k]/goal*100)+'%';
+  });
+  const ul=$('#meals');ul.textContent='';
+  if(!L.length)ul.append(el('li','empty','Noch nichts eingetragen. Fotografier deine erste Mahlzeit.'));
+  L.slice().reverse().forEach(m=>{
+    const li=el('li','meal'),a=el('div');
+    a.append(el('b',null,m.name||'Mahlzeit'),el('br'),el('span','lab',
+      new Date(m.t).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+' Uhr, '+Math.round(m.p)+' g Eiweiß, '+Math.round(m.c)+' g KH, '+Math.round(m.f)+' g Fett'));
+    const rm=el('button',null,'Entfernen');rm.type='button';
+    rm.onclick=()=>{S.days[dk()]=dayList().filter(x=>x.id!==m.id);save();render()};
+    li.append(a,el('span','k',Math.round(m.kcal)),rm);ul.append(li);
+  });
+  const days=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push(d)}
+  const vals=days.map(d=>sum(dayList(d)).kcal),max=Math.max(g,...vals);
+  const w=$('#week');w.textContent='';
+  days.forEach((d,i)=>{
+    const col=el('div','col'),b=el('i',i===6?'today':'');
+    b.style.height=(vals[i]/max*100)+'%';b.title=Math.round(vals[i])+' kcal';col.append(b);
+    const dy=el('div','day');dy.append(col,el('span',null,d.toLocaleDateString('de-DE',{weekday:'short'})));w.append(dy);
+  });
+}
+
+/* Ziel */
+$('#goalBtn').onclick=()=>{const b=$('#goalBox');b.hidden=!b.hidden;$('#goalIn').value=S.goal;if(!b.hidden)$('#goalIn').focus()};
+$('#goalIn').onchange=e=>{const v=Math.round(+e.target.value);if(v>=800&&v<=6000){S.goal=v;save();render()}};
+
+/* Eintragen */
+const ids=['n','k','p','c','f'];
+let cur=null;function openAdd(){cur=null;$('#portion').hidden=true;$('#g').value='';ids.forEach(i=>$('#'+i).value='');$('#preview').hidden=true;$('#status').textContent='';$('#add').hidden=false;$('#add').scrollIntoView({behavior:'smooth',block:'start'})}
+function closeAdd(){$('#add').hidden=true}
+const num=i=>Math.max(0,parseFloat($('#'+i).value)||0);
+$('#manual').onclick=()=>{openAdd();$('#n').focus()};
+$('#cancel').onclick=closeAdd;
+$('#saveBtn').onclick=()=>{
+  const m={id:Date.now(),t:Date.now(),name:$('#n').value.trim(),kcal:num('k'),p:num('p'),c:num('c'),f:num('f')};
+  if(!m.name&&!m.kcal){$('#status').textContent='Gib einen Namen oder die Kalorien an.';return}
+  const k=dk();S.days[k]=dayList().concat(m);if(cur&&cur.code){(S.products=S.products||{})[cur.code]={name:m.name,per100:cur.per100}}save();closeAdd();render();window.scrollTo({top:0,behavior:'smooth'});
+};
+$('#picBtn').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('#pic').click()}};
+
+/* Foto-Analyse (Claude über die sample-Funktion) */
+let sample=null;
+(async()=>{try{const s=window.claude&&await window.claude.use('sample');if(s){const l=await s.limits();if(l&&l.images)sample=s}}catch(e){}})();
+const PROMPT='Du bist ein Ernährungs-Assistent. Schätze die gesamte sichtbare Portion auf dem Foto. Antworte NUR mit JSON ohne Markdown: {"name":"kurzer deutscher Name","kcal":Zahl,"protein":Zahl in g,"carbs":Zahl in g,"fat":Zahl in g,"note":"ein kurzer Satz zur Unsicherheit, z. B. versteckte Fette oder unklare Portionsgröße"}. Ist kein Essen zu sehen: {"name":"","kcal":0,"protein":0,"carbs":0,"fat":0,"note":"Auf dem Foto ist kein Essen zu erkennen."}';
+async function shrink(file){
+  const bmp=await createImageBitmap(file),s=Math.min(1,1024/Math.max(bmp.width,bmp.height));
+  const cv=document.createElement('canvas');cv.width=Math.round(bmp.width*s);cv.height=Math.round(bmp.height*s);
+  cv.getContext('2d').drawImage(bmp,0,0,cv.width,cv.height);
+  return new Promise(r=>cv.toBlob(r,'image/jpeg',.8));
+}
+$('#pic').onchange=async e=>{
+  const file=e.target.files[0];e.target.value='';if(!file)return;
+  openAdd();const img=$('#preview');img.src=URL.createObjectURL(file);img.hidden=false;
+  const st=$('#status');
+  if(!sample){st.textContent='Die Foto-Analyse ist hier nicht verfügbar. Trag die Werte selbst ein.';return}
+  st.textContent='Claude schätzt dein Essen …';
+  try{
+    const blob=await shrink(file);
+    const r=await sample(PROMPT,{images:[blob],cache:false});
+    const j=JSON.parse(r.text.match(/\{[\s\S]*\}/)[0]);
+    $('#n').value=j.name||'';$('#k').value=Math.round(j.kcal)||'';$('#p').value=Math.round(j.protein)||'';$('#c').value=Math.round(j.carbs)||'';$('#f').value=Math.round(j.fat)||'';
+    st.textContent=(j.note||'Schätzung.')+' Prüf die Werte und passe sie an.';
+  }catch(err){
+    st.textContent=err&&err.code==='not_granted'?'Ohne Freigabe kann das Foto nicht analysiert werden. Trag die Werte selbst ein.':'Die Analyse hat nicht geklappt. Versuch es noch einmal oder trag die Werte selbst ein.';
+  }
+};
+render();
+/* Packung scannen: Etikett lesen, Barcode merken */
+const LABELP='Das Foto zeigt eine Lebensmittelverpackung, vermutlich mit Nährwerttabelle und Barcode. Antworte NUR mit JSON ohne Markdown: {"name":"Produktname","barcode":"Ziffern unter dem Barcode oder leer","kcal100":Zahl pro 100 g oder 100 ml,"protein100":Zahl,"carbs100":Zahl,"fat100":Zahl,"portion":Portionsgröße in g oder null,"note":"ein kurzer Satz, falls etwas unlesbar ist"}. Ist keine Nährwerttabelle lesbar, setze die Werte auf 0 und erkläre es in note.';
+async function readCode(blob){
+  try{if(!('BarcodeDetector' in window))return'';const d=new BarcodeDetector({formats:['ean_13','ean_8','upc_a','upc_e']});const r=await d.detect(await createImageBitmap(blob));return r[0]?r[0].rawValue:''}catch(e){return''}
+}
+const r1=x=>Math.round(x*10)/10;
+function applyPortion(){
+  if(!cur)return;const q=(parseFloat($('#g').value)||0)/100,p=cur.per100;
+  $('#k').value=Math.round(p.kcal*q);$('#p').value=r1(p.protein*q);$('#c').value=r1(p.carbs*q);$('#f').value=r1(p.fat*q);
+}
+$('#g').oninput=applyPortion;
+function useProduct(code,name,per100,portion){cur={code,per100};$('#portion').hidden=false;$('#n').value=name;$('#g').value=portion||100;applyPortion()}
+$('#packBtn').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('#pack').click()}};
+$('#pack').onchange=async e=>{
+  const file=e.target.files[0];e.target.value='';if(!file)return;
+  openAdd();const img=$('#preview');img.src=URL.createObjectURL(file);img.hidden=false;const st=$('#status');
+  try{
+    const blob=await shrink(file);let code=await readCode(blob);
+    const known=code&&(S.products||{})[code];
+    if(known){useProduct(code,known.name,known.per100,null);st.textContent='Gespeichertes Produkt gefunden. Gib die Menge in Gramm an.';return}
+    if(!sample){st.textContent='Die Etikett-Erkennung ist hier nicht verfügbar. Trag die Werte selbst ein.';return}
+    st.textContent='Claude liest das Etikett …';
+    const r=await sample(LABELP,{images:[blob],cache:false});
+    const j=JSON.parse(r.text.match(/\{[\s\S]*\}/)[0]);
+    code=code||String(j.barcode||'').replace(/\D/g,'');
+    $('#n').value=j.name||'';
+    if(!j.kcal100){st.textContent=(j.note||'Keine Nährwerttabelle erkannt.')+' Trag die Werte selbst ein.';return}
+    useProduct(code,j.name||'',{kcal:+j.kcal100,protein:+j.protein100||0,carbs:+j.carbs100||0,fat:+j.fat100||0},+j.portion||100);
+    st.textContent=(j.note?j.note+' ':'')+'Die Werte gelten pro 100 g, stell die Menge ein.'+(code?' Das Produkt wird für den nächsten Scan gespeichert.':'');
+  }catch(err){st.textContent=err&&err.code==='not_granted'?'Ohne Freigabe kann das Etikett nicht gelesen werden. Trag die Werte selbst ein.':'Das Etikett konnte nicht gelesen werden. Versuch es noch einmal oder trag die Werte selbst ein.'}
+};
+
+/* Onboarding */
+const ob=$('#ob');
+function showOb(){
+  $('#obForm').hidden=false;$('#obRes').hidden=true;$('#obErr').textContent='';const p=S.profile;
+  if(p){$('#oSex').value=p.sex;$('#oAge').value=p.age;$('#oH').value=p.h;$('#oW').value=p.w;$('#oAct').value=p.act;$('#oGoal').value=p.goal}
+  ob.hidden=false;ob.scrollTop=0;
+}
+function hideOb(){S.onboarded=true;save();ob.hidden=true;$('#goalBox').hidden=true;render();window.scrollTo(0,0)}
+$('#obCalc').onclick=()=>{
+  const v=i=>parseFloat($('#'+i).value),sex=$('#oSex').value,age=v('oAge'),h=v('oH'),w=v('oW'),act=$('#oAct').value,goal=$('#oGoal').value,err=$('#obErr');
+  if(!(age>=18&&age<=90)){err.textContent='Der Rechner gilt für Erwachsene von 18 bis 90 Jahren.';return}
+  if(!(h>=120&&h<=230&&w>=35&&w<=250)){err.textContent='Prüf Größe (120–230 cm) und Gewicht (35–250 kg).';return}
+  const bmr=10*w+6.25*h-5*age+(sex==='m'?5:sex==='f'?-161:-78),tdee=bmr*act;
+  const k=Math.max(1500,Math.round(tdee*(goal==='lose'?.85:goal==='gain'?1.1:1)/50)*50);
+  S.profile={sex,age,h,w,act,goal};save();
+  $('#obKcal').textContent=k;$('#oAdj').value=k;
+  $('#obNote').textContent='Berechnet nach Mifflin-St-Jeor mit Aktivitätsfaktor. Dein Verbrauch liegt bei etwa '+Math.round(tdee/50)*50+' kcal'+(goal==='lose'?', das Ziel liegt 15 % darunter (mindestens 1500 kcal).':goal==='gain'?', das Ziel liegt 10 % darüber.':'.')+' Bei Erkrankungen oder Schwangerschaft bitte ärztlich abklären.';
+  $('#obForm').hidden=true;$('#obRes').hidden=false;
+};
+$('#obGo').onclick=()=>{const v=Math.round(+$('#oAdj').value);if(v>=800&&v<=6000)S.goal=v;hideOb()};
+$('#obBack').onclick=()=>{$('#obForm').hidden=false;$('#obRes').hidden=true};
+$('#obSkip').onclick=hideOb;
+$('#reOb').onclick=showOb;
+if(!S.onboarded)showOb();
+</script>
+</body>
+</html>
